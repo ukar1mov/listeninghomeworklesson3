@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>IELTS Listening: Homework</title>
+<style>
+:root{--bg:#f3f4f6;--card:#fff;--ink:#1b1f24;--mut:#5b6470;--line:#d5d9df;--band:#e9ebe3;--acc:#c8102e;--ok:#157f3b;--okbg:#e3f5e8;--bad:#c62828;--badbg:#fdeaea;--hl:#ffe066}
+:root[data-theme=dark]{--bg:#14171b;--card:#1d2127;--ink:#e8eaed;--mut:#9aa3ae;--line:#323842;--band:#262b31;--ok:#5fd07f;--okbg:#17301f;--bad:#ff7b72;--badbg:#3a1d1d;color-scheme:dark}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Arial,Helvetica,sans-serif}
+button{font:inherit;cursor:pointer;color:var(--ink)}.hide{display:none!important}
+header{position:sticky;top:0;z-index:20;display:flex;gap:14px;align-items:center;flex-wrap:wrap;padding:8px 16px;background:var(--card);border-bottom:1px solid var(--line)}
+.logo{font-weight:800;font-size:22px;color:var(--acc);letter-spacing:-1px}
+#player{display:flex;align-items:center;gap:10px;flex:1;min-width:260px;color:var(--mut);font-size:13px}
+#pp{width:42px;height:42px;border-radius:50%;border:0;background:var(--acc);color:#fff;flex:none}
+#seek{flex:1;min-width:60px;accent-color:var(--acc)}#vol{width:70px;accent-color:var(--acc)}
+.r{margin-left:auto;display:flex;gap:8px;position:relative}.mb{width:40px;height:40px;border:1px solid var(--line);background:var(--card);border-radius:6px;font-size:20px}
+#mp{position:absolute;right:0;top:46px;background:var(--card);border:1px solid var(--line);border-radius:6px;min-width:180px;padding:6px;box-shadow:0 6px 20px #0003}
+#mp button{display:block;width:100%;text-align:left;background:none;border:0;padding:8px;border-radius:4px}#mp button:hover{background:var(--band)}
+#mp small{display:block;padding:4px 8px;color:var(--mut);font-weight:700}#mp .sel::after{content:" ✓";color:var(--ok)}#mp hr{border:0;border-top:1px solid var(--line)}
+main{max-width:1500px;margin:auto;padding:16px 16px 90px}
+.wrap{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;align-items:start}.wrap.res{grid-template-columns:minmax(0,3fr) minmax(0,2fr)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:14px;min-width:0}
+.band{background:var(--band);border:1px solid var(--line);border-radius:4px;padding:10px 14px}.band b{display:block}
+.split{display:block}
+.opt{display:flex;gap:10px;padding:8px;border:1px solid var(--line);margin-top:-1px;cursor:pointer}.opt:has(:checked){background:var(--band)}.opt.ok{background:var(--okbg)}.opt.bad{background:var(--badbg)}.opt input{width:18px;height:18px;accent-color:var(--acc);flex:none}
+.fb{color:var(--ok);font-weight:700;margin-left:8px}.score{padding:10px 14px;border-radius:4px;background:var(--band);font-weight:700;margin-top:12px}
+table{width:100%;border-collapse:collapse}td,th{border:1px solid var(--line);padding:8px;text-align:left}th{background:var(--band)}tr.ok td{background:var(--okbg)}tr.bad td{background:var(--badbg)}
+aside{position:sticky;top:70px;max-height:calc(100vh - 140px);overflow:auto;line-height:1.65}
+mark{background:var(--hl);color:#000;padding:0}sup{font-weight:700}
+footer{position:fixed;bottom:0;left:0;right:0;z-index:20;display:flex;justify-content:space-between;gap:10px;align-items:center;padding:8px 16px calc(8px + env(safe-area-inset-bottom));background:var(--card);border-top:1px solid var(--line)}
+#pal,#nav{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+#pal button,#nav button{min-width:32px;height:34px;border:1px solid var(--line);background:var(--card);border-radius:5px;font-weight:700}
+#pal .done,#nav .cur{background:var(--ink);color:var(--bg)}#pal .ok{background:var(--ok);color:#fff}#pal .bad{background:var(--bad);color:#fff}
+.dark{background:var(--ink);color:var(--bg);border:0;border-radius:6px;padding:9px 20px;font-weight:700}.ft{display:none}
+.ov{position:fixed;inset:0;z-index:40;background:#0008;display:grid;place-items:center;padding:20px}
+#start{background:var(--bg);text-align:center}.box{background:var(--card);border:1px solid var(--line);border-radius:10px;max-width:640px;width:100%;max-height:90vh;overflow:auto;padding:28px}
+.big{background:var(--acc);color:#fff;border:0;border-radius:6px;padding:12px 34px;font-size:17px;font-weight:700}
+#hl,#rm{position:fixed;z-index:50;background:var(--card);border:1px solid var(--line);border-radius:6px;box-shadow:0 6px 20px #0004;padding:8px 14px;font-weight:700}#rm{color:var(--bad)}
+
+@media(max-width:900px){.wrap.res{grid-template-columns:1fr}aside{position:static;max-height:none}}
+@media(max-width:760px){#player{order:5;flex-basis:100%}#vol{display:none}.ft{display:block;flex:1;height:38px;border:1px solid var(--line);background:var(--card);border-radius:6px;font-weight:700}
+#pal,#nav{display:none;position:absolute;bottom:100%;left:0;right:0;justify-content:center;padding:12px;background:var(--card);border-top:1px solid var(--line)}footer.o1 #pal,footer.o2 #nav{display:flex}}
+.split>.q{margin-bottom:14px}
+.ans{width:110px;height:30px;border:1px solid var(--mut);border-radius:4px;background:var(--card);color:var(--ink);font:inherit;padding:0 8px}textarea{background:var(--card);color:var(--ink)}
+.pod{position:relative;border-radius:12px;overflow:hidden;background:#06070d;color:#fff;text-align:center;padding:18px 12px}.pod::before{content:"";position:absolute;inset:0;background:url("materials/podcast photo.jpg") center/cover;opacity:.3;filter:blur(3px)}.pod>*{position:relative}.pod h1{margin:0;font-size:24px}
+.ctl{display:flex;justify-content:center;align-items:center;gap:24px;margin:12px}.sk{background:none;border:2px solid #fff;color:#fff;width:54px;height:54px;border-radius:50%;font-weight:700}.pbig{width:76px;height:76px;border-radius:50%;border:0;background:var(--hl);color:#111;font-size:28px}
+.prog{display:flex;gap:10px;align-items:center;max-width:520px;margin:auto}.prog input{flex:1;min-width:0;accent-color:var(--hl)}
+.pgrid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:16px;margin-top:16px;align-items:start}.pgrid .card{padding:0;overflow:hidden}.phd{display:flex;gap:8px;justify-content:space-between;align-items:center;flex-wrap:wrap;padding:10px 14px;border-bottom:1px solid var(--line)}
+.act{border:2px solid var(--line);border-bottom-width:5px;border-radius:14px;background:var(--card);padding:14px 22px;font-size:17px;font-weight:700}
+#ptr{position:relative;height:calc(100vh - 160px);min-height:300px;overflow:auto;line-height:1.85;font-size:16px;padding:12px 16px}
+.vi{padding:12px 16px;border-bottom:1px solid var(--line)}.vi b{font-size:16px}.vi small,.vi i{color:var(--mut)}.vi div{margin-top:2px}
+.sq{margin:12px 16px}.sq textarea{width:100%;min-height:90px;margin:6px 0;padding:10px;border:1px solid var(--line);border-radius:8px;font:inherit}
+#pimg{display:inline-block;margin-bottom:10px;padding:6px 14px;border:2px dashed #fff8;border-radius:8px;font-size:12px}
+@media(max-width:900px){.pgrid{grid-template-columns:1fr}#ptr{height:45vh}}
+</style></head><body>
+<div class="ov" id="start"><div class="box"><div class="logo" style="font-size:40px">IELTS</div><h1>Listening</h1><p>Homework<br>5 listening tests and a podcast</p><button class="big" id="sb">Start</button></div></div>
+<header><div class="logo">IELTS</div><b id="ttl"></b>
+<div id="player"><button id="pp" aria-label="Play or pause">▶</button><span id="now">0:00</span><input type="range" id="seek" value="0" step="0.1" aria-label="Seek"><span id="dur">0:00</span><input type="range" id="vol" max="1" step="0.05" value="1" aria-label="Volume"></div>
+<div class="r"><button class="mb" id="fs" aria-label="Full screen">⛶</button><button class="mb" id="mb" aria-label="Menu">☰</button>
+<div id="mp" class="hide"><small>Theme</small><button data-th="light">☀ Light</button><button data-th="dark">☾ Dark</button><button id="mpod">🎧 Podcast</button><button id="mt">✎ Listening tests</button><button id="sc">★ Scores</button><hr><button id="mi">ⓘ Instructions</button></div></div></header>
+<audio id="au" preload="metadata"></audio>
+<main id="test" style="max-width:1200px"><div class="wrap" id="wrap"><div id="qs"></div><aside class="card hide" id="as"></aside></div></main>
+<main id="pod" class="hide">
+<div class="pod"><div id="pimg" class="hide">Picture placeholder: materials/podcast photo.jpg</div><h1>Podcast: The Psychology of Your Future Self</h1><div>Dan Gilbert, TED</div>
+<div class="ctl"><button class="sk" id="bk" aria-label="Back 5 seconds">−5</button><button class="pbig" id="pbtn" aria-label="Play or pause">▶</button><button class="sk" id="fw" aria-label="Forward 5 seconds">+5</button></div>
+<div class="prog"><span id="pc">0:00</span><input type="range" id="ps" value="0" step="0.1" aria-label="Seek"><span id="pd">0:00</span></div><div id="pnote"></div></div>
+<div class="pgrid"><div class="card"><div class="phd"><button class="act" id="ptb">Transcript ▾</button></div><div id="ptr"></div></div>
+<div class="card"><div class="phd"><button class="act" id="bv">Vocabulary</button><button class="act" id="bs">Speaking practice</button></div><div id="pv"></div><div id="sq" class="hide"></div></div></div>
+<audio id="aup" preload="metadata" src="materials/2908729.mp3"></audio></main>
+<!-- Podcast transcript, one paragraph per line -->
+<script type="text/plain" id="pts">
+At every stage of our lives we make decisions that will profoundly influence the lives of the people we're going to become, and then when we become those people, we're not always thrilled with the decisions we made. So young people pay good money to get tattoos removed that teenagers paid good money to get. Middle-aged people rushed to divorce people who young adults rushed to marry. Older adults work hard to lose what middle-aged adults worked hard to gain. On and on and on. The question is, as a psychologist, that fascinates me is:
+why do we make decisions that our future selves so often regret? Now, I think one of the reasons — I'll try to convince you today — is that we have a fundamental misconception about the power of time. Every one of you knows that the rate of change slows over the human lifespan, that your children seem to change by the minute but your parents seem to change by the year. But what is the name of this magical point in life where change suddenly goes from a gallop to a crawl? Is it teenage years? Is it middle age?
+Is it old age? The answer, it turns out, for most people, is now, wherever now happens to be. What I want to convince you today is that all of us are walking around with an illusion, an illusion that history, our personal history, has just come to an end, that we have just recently become the people that we were always meant to be and will be for the rest of our lives. Let me give you some data to back up that claim. Here's a study of change in people's personal values over time. Here's three values. Everybody here holds all of them,
+but you probably know that as you grow, as you age, the balance of these values shifts. So how does it do so? Well, we asked thousands of people. We asked half of them to predict for us how much their values would change in the next 10 years, and the others to tell us how much their values had changed in the last 10 years. And this enabled us to do a really interesting kind of analysis, because it allowed us to compare the predictions of people, say, 18 years old, to the reports of people who were 28, and to do that kind of analysis throughout the lifespan.
+Here's what we found: First of all, you are right: change does slow down as we age. But second, you're wrong: because it doesn't slow nearly as much as we think. At every age, from 18 to 68 in our data set, people vastly underestimated how much change they would experience over the next 10 years. We call this the "end of history" illusion. To give you an idea of the magnitude of this effect, you can connect these two lines, and what you see here is that 18-year-olds anticipate changing only as much as 50-year-olds actually do.
+Now it's not just values. It's all sorts of other things. For example, personality. Many of you know that psychologists now claim that there are five fundamental dimensions of personality: neuroticism, openness to experience, agreeableness, extraversion, and conscientiousness. Again, we asked people how much they expected to change over the next 10 years, and also how much they had changed over the last 10 years. And what we found — well, you're going to get used to seeing this diagram over and over, because once again the rate of change
+does slow as we age, but at every age, people underestimate how much their personalities will change in the next decade. And it isn't just ephemeral things like values and personality. You can ask people about their likes and dislikes, their basic preferences. For example, name your best friend, your favorite kind of vacation, what's your favorite hobby, what's your favorite kind of music. People can name these things. We ask half of them to tell us, "Do you think that that will change over the next 10 years?"
+and half of them to tell us, "Did that change over the last 10 years?" And what we find — well, you've seen it twice now, and here it is again: people predict that the friend they have now is the friend they'll have in 10 years, the vacation they most enjoy now is the one they'll enjoy in 10 years, and yet, people who are 10 years older all say, "Eh, you know, that's really changed." Does any of this matter? Is this just a form of mis-prediction that doesn't have consequences? No, it matters quite a bit, and I'll give you an example of why.
+It bedevils our decision-making in important ways. Bring to mind right now for yourself your favorite musician today and your favorite musician 10 years ago. I put mine up on the screen to help you along. Now we asked people to predict for us, to tell us how much money they would pay right now to see their current favorite musician perform in concert 10 years from now, and on average, people said they would pay 129 dollars for that ticket.
+And yet, when we asked them how much they would pay to see the person who was their favorite 10 years ago perform today, they say only 80 dollars. Now, in a perfectly rational world, these should be the same number, but we overpay for the opportunity to indulge our current preferences because we overestimate their stability. Why does this happen? We're not entirely sure, but it probably has to do with the ease of remembering versus the difficulty of imagining. Most of us can remember who we were 10 years ago, but we find it hard to imagine who we're going to be, and then we mistakenly think that because it's hard to imagine,
+it's not likely to happen. Sorry, when people say "I can't imagine that," they're usually talking about their own lack of imagination, and not about the unlikelihood of the event that they're describing. The bottom line is, time is a powerful force. It transforms our preferences. It reshapes our values. It alters our personalities. We seem to appreciate this fact, but only in retrospect. Only when we look backwards do we realize how much change happens in a decade. It's as if, for most of us, the present is a magic time.
+It's a watershed on the timeline. It's the moment at which we finally become ourselves. Human beings are works in progress that mistakenly think they're finished. The person you are right now is as transient, as fleeting and as temporary as all the people you've ever been. The one constant in our life is change.
+Thank you.
+</script>
+<!-- Vocabulary, one per line: word|level|part of speech|meaning|synonyms -->
+<script type="text/plain" id="pvoc">
+profoundly|C1|adverb|very deeply or strongly|deeply, greatly
+misconception|C1|noun|a wrong idea or belief|misunderstanding, fallacy
+illusion|B2|noun|a false idea that seems true|delusion
+lifespan|B2|noun|the length of a person’s life|lifetime
+underestimate|B2|verb|to think something is smaller than it is|undervalue
+magnitude|C1|noun|the great size or importance of something|scale, extent
+dimension|C1|noun|one part or side of something|aspect, element
+conscientiousness|C2|noun|being careful and hard-working|diligence
+ephemeral|C2|adjective|lasting only a short time|short-lived
+preference|B2|noun|liking one thing more than another|liking, choice
+bedevil|C2|verb|to cause constant problems for something|trouble, plague
+indulge|C1|verb|to allow yourself something you enjoy|satisfy, pamper
+stability|B2|noun|the state of not changing|steadiness
+transient|C2|adjective|not permanent|temporary, passing
+watershed|C2|noun|a moment that marks an important change|turning point
+make a decision|B1|collocation|to choose what to do|decide
+rate of change|B2|collocation|how fast things become different|pace of change
+personal values|B2|collocation|beliefs about what matters most to you|principles
+back up a claim|C1|collocation|to give evidence that something is true|support, prove
+rational world|C1|collocation|a world where people act logically|logical world
+from a gallop to a crawl|C2|phrase|from very fast to very slow|slow right down
+on and on|B2|phrase|continuing without stopping|endlessly
+bring to mind|C1|phrase|to remember or think of something|recall
+in retrospect|C1|phrase|when looking back|with hindsight
+a work in progress|C1|phrase|something that is still developing|unfinished
+</script>
+<!-- Paste test transcripts here, Test 1 to Test 5 -->
+<script type="text/plain" id="ts1">
+So if you are one of those people who hasn’t found the perfect physical activity yet, here are some things to think about which might help you make the right decision for you.
+The first question to ask yourself is whether you would enjoy training in a gym. Many people are put off by the idea of having to fit a visit to the gym into their busy day. You often have to go very early or late as some gyms can get very crowded, but with regular training you’ll see a big difference in a relatively short space of time.
+Running has become incredibly popular in recent years. That’s probably got a lot to do with the fact that it’s a very accessible form of exercise that anyone can run even if you could only run a few meters to begin with. But make sure you get the right shoes. It’s worth investing in a high quality pair and they don’t come cheap. Another great thing about running is that you can do it at any time of day or night. The only thing that may stop you is snow and ice.
+Swimming is another really good way to build fitness. What attracts many people is that you can swim in an indoor pool at any time of year. On the other hand, it can be quite boring or solitary. It’s hard to chat to people while you’re swimming lengths.
+Cycling has become almost as popular as running in recent years. That’s probably because as well as improving their fitness many people say being out in the fresh air in a park or in the countryside can be fun, provided the conditions are right of course. Only fanatics go out in the wind and rain.
+Yoga is a good choice for those of you looking for exercise, which focuses on developing both a healthy mind and body. It’s a good way of building strength and with the right instructor there’s less chance of hurting yourself than with other more active sports. But don’t expect to find it easy. It can be surprisingly challenging, especially for people who aren’t very flexible.
+Getting a personal trainer is a good way to start your fitness program. Obviously there can be significant costs involved. But if you’ve got someone there to encourage you and help you achieve your goals, you’re less likely to give up. Make sure you get someone with a recognised qualification though. Or you could do yourself permanent damage.
+Whatever you do, don’t join a gym unless you’re sure you’ll make good use of it. So many people waste lots of money by signing up for membership and then hardly ever go. What happens to their good intentions? I don’t think people suddenly stop caring about improving their fitness or decide they have more important things to do. I think people lose interest when they don’t think they’re making enough progress. That’s when they give up hope and stop believing they’ll ever achieve their goals. Also, what people sometimes don’t realize when they start is that it takes a lot of determination and hard work to keep training week after week, and lots of people don’t have that kind of commitment.
+One thing you can do to help yourself is to set manageable goals, be realistic and don’t push yourself too far. Some people advise writing goals down but I think it’s better to have a flexible approach. Give yourself a really nice treat every time you reach one of your goals and don’t get too upset if you experience setbacks. It’s a journey. There are bound to be difficulties along the way.
+</script>
+<script type="text/plain" id="ts2">
+As chair of the town council subcommittee on park facilities, I’d like to bring you up to date on some of the changes that have been made recently to the Croft Valley Park. So if you could just take a look at the map I handed out, let’s begin with a general overview.
+So the basic arrangement of the park hasn’t changed – it still has two gates, north and south, and a lake in the middle. The café continues to serve an assortment of drinks and snacks and is still in the same place, looking out over the lake and next to the old museum.
+We’re hoping to change the location of the toilets, and bring them nearer to the centre of the park as they’re a bit out of the way at present, near the adventure playground, in the corner of your map.
+The formal gardens have been replanted and should be at their best in a month or two. They used to be behind the old museum, but we’ve now used the space near the south gate – between the park boundary and the path that goes past the lake towards the old museum.
+We have a new outdoor gym for adults and children, which is already proving very popular. It’s by the glass houses, just to the right of the path from the south gate. You have to look for it as it’s a bit hidden in the trees.
+One very successful introduction has been our skateboard ramp. It’s in constant use during the evenings and holidays. It’s near the old museum, at the end of a little path that leads off from the main path between the lake and the museum.
+We’ve also introduced a new area for wild flowers, to attract bees and butterflies. It’s on a bend in the path that goes round the east side of the lake, just south of the adventure playground.
+Now let me tell you a bit more about some of the changes to Croft Valley Park. One of our most exciting developments has been the adventure playground. We were aware that we had nowhere for children to let off steam, and decided to use our available funds to set up a completely new facility in a large space to the north of the park. It’s open year-round, though it closes early in the winter months, and entrance is completely free. Children can choose whatever activities they want to do, irrespective of their age, but we do ask adults not to leave them on their own there. There are plenty of seats where parents can relax and keep an eye on their children at the same time.
+Lastly, the glass houses. A huge amount of work has been done on them to repair the damage following the disastrous fire that recently destroyed their western side. Over £80,000 was spent on replacing the glass walls and the metal supports, as well as the plants that had been destroyed, although unfortunately the collection of tropical palm trees has proved too expensive to replace up to now. At present the glass houses are open from 10am to 3pm Mondays to Thursdays, and it’s hoped to extend this to the weekend soon. We’re grateful to all those who helped us by contributing their time and money to this achievement.
+</script>
+<script type="text/plain" id="ts3">
+Annie: Hi everyone, welcome to the Snow Centre. My name’s Annie. I hope you enjoyed the bus trip from the airport - we’ve certainly got plenty of snow today!
+Well, you’ve come to New Zealand’s premier snow and ski centre, and we’ve a whole load of activities for you during your week here. Most visitors come here for the cross-country skiing, where you’re on fairly flat ground for most of the time, rather than going down steep mountainsides. There are marked trails, but you can also leave these and go off on your own and that’s an experience not to be missed. You can go at your own speed - it’s great aerobic exercise if you really push yourself, or if you prefer you can just glide gently along and enjoy the beautiful scenery.
+This afternoon, you’ll be going on a dog-sled trip. You may have seen our dogs on TV recently racing in the winter sled festival. If you want, you can have your own team for the afternoon and learn how to drive them, following behind our leader on the trail. Or if you’d prefer, you can just sit back in the sled and enjoy the ride as a passenger.
+At the weekend, we have the team relay event, and you’re all welcome to join in. We have a local school coming along, and a lot of the teachers are taking part too. Participation rather than winning is the main focus, and there’s a medal for everyone who takes part. Participants are in teams of two to four, and each team must complete four laps of the course.
+For your final expedition, you’ll head off to Mount Frenner wearing a pair of special snow shoes which allow you to walk on top of the snow. This is an area where miners once searched for gold, though there are very few traces of their work left now. When the snow melts in summer, the mountain slopes are carpeted in flowers and plants. It’s a long ascent, though not too steep, and walkers generally take a couple of days to get to the summit and return. You’ll spend the night in our hut half-way up the mountain. That’s included in your package for the stay. It’s got cooking facilities, firewood and water for drinking. For washing, we recommend you use melted snow, though, to conserve supplies. We can take your luggage up on our snowmobile for you for just ten dollars a person. The hut has cooking facilities so you can make a hot meal in the evening and morning, but you need to take your own food.
+The weather on Mount Frenner can be very stormy. In that case, stay in the hut - generally the storms don’t last long. Don’t stress about getting back here to the centre in time to catch the airport bus - they’ll probably not be running anyway. We do have an emergency locator beacon in the hut but only use that if it’s a real emergency, like if someone’s ill or injured.
+Now, let me tell you something about the different ski trails you can follow during your stay here.
+Highland Trail’s directly accessible from where we are now. This trail’s been designed to give first-timers an experience they’ll enjoy regardless of their age or skill, but it’s also ideal for experts to practise their technique.
+Then there’s Pine Trail … if you’re nervous about skiing, leave this one to the experts! You follow a steep valley looking right down on the river below - scary! But if you’ve fully mastered the techniques needed for hills, it’s great fun.
+Stony Trail’s a good choice once you’ve got a general idea of the basics. There are one or two tricky sections, but nothing too challenging. There’s a shelter half-way where you can sit and take a break and enjoy the afternoon sunshine.
+And finally, Loser’s Trail. This starts off following a gentle river valley but the last part is quite exposed so the snow conditions can be challenging - if it’s snowing or windy, check with us before you set out to make sure the trail’s open that day.
+Right, so now if you’d like to follow me, we’ll get started …
+</script>
+<script type="text/plain" id="ts4">
+Woman: I’m very pleased to welcome this evening’s guest speaker, Mark Logan, who’s going to tell us about the recent transformation of Minster Park. Over to you, Mark.
+Mark: Thank you. I’m sure you’re all familiar with Minster Park. It’s been a feature of the city for well over a century, and has been the responsibility of the city council for most of that time. What perhaps isn’t so well known is the origin of the park: unlike many public parks that started in private ownership, as the garden of a large house, for instance, Minster was some waste land, which people living nearby started planting with flowers in 1892. It was unclear who actually owned the land, and this wasn’t settled until 20 years later, when the council took possession of it.
+You may have noticed the statue near one of the entrances. It’s of Diane Gosforth, who played a key role in the history of the park. Once the council had become the legal owner, it planned to sell the land for housing. Many local people wanted it to remain a place that everyone could go to, to enjoy the fresh air and natural environment – remember the park is in a densely populated residential area. Diane Gosforth was one of those people, and she organised petitions and demonstrations, which eventually made the council change its mind about the future of the land.
+Soon after this the First World War broke out, in 1914, and most of the park was dug up and planted with vegetables, which were sold locally. At one stage the army considered taking it over for troop exercises and got as far as contacting the city council, then decided the park was too small to be of use. There were occasional public meetings during the war, in an area that had been retained as grass. After the war, the park was turned back more or less to how it had been before 1914, and continued almost unchanged until recently.
+Plans for transforming it were drawn up at various times, most recently in 2013, though they were revised in 2015, before any work had started. The changes finally got going in 2016, and were finished on schedule last year.
+OK, let me tell you about some of the changes that have been made – and some things that have been retained. If you look at this map, you’ll see the familiar outline of the park, with the river forming the northern boundary, and a gate in each of the other three walls.
+The statue of Diane Gosforth has been moved: it used to be close to the south gate, but it’s now immediately to the north of the lily pond, almost in the centre of the park, which makes it much more visible.
+There’s a new area of wooden sculptures, which are on the river bank, where the path from the east gate makes a sharp bend.
+There are two areas that are particularly intended for children. The playground has been enlarged and improved, and that’s between the river and the path that leads from the pond to the river. Then there’s a new maze, a circular series of paths, separated by low hedges. That’s near the west gate – you go north from there towards the river and then turn left to reach it.
+There have been tennis courts in the park for many years, and they’ve been doubled, from four to eight. They’re still in the south-west corner of the park, where there’s a right-angle bend in the path.
+Something else I’d like to mention is the new fitness area. This is right next to the lily pond on the same side as the west gate.
+Now, as you’re all gardeners, I’m sure you’ll like to hear about the plants that have been chosen for the park.
+</script>
+<script type="text/plain" id="ts5">
+Erica: Good morning. My name’s Erica Matthews, and I’m the owner of Matthews Island Holidays, a company set up by my parents. Thank you for coming to this presentation, in which I hope to interest you in what we have to offer. We’re a small, family-run company, and we believe in the importance of the personal touch, so we don’t aim to compete with other companies on the number of customers. What we do is build on our many years’ experience – more than almost any other rail holiday company – to ensure we provide perfect holidays in a small number of destinations, which we’ve got to know extremely well.
+I’ll start with our six-day Isle of Man holiday. This is a fascinating island in the Irish Sea, with Wales to the south, England to the east, Scotland to the north and Northern Ireland to the west. Our holiday starts in Heysham, where your tour manager will meet you, then you’ll travel by ferry to the Isle of Man. Some people prefer to fly from Luton instead, and another popular option is to go by train to Liverpool and take a ferry from there. You have five nights in the hotel, and the price covers five breakfasts and dinners, and lunch on the three days when there are organised trips: day four is free, and most people have lunch in a café or restaurant in Douglas.
+The price of the holiday includes the ferry to the Isle of Man, all travel on the island, the hotel, and the meals I’ve mentioned. Incidentally, we try to make booking our holidays as simple and fair as possible, so unlike with many companies, the price is the same whether you book six months in advance or at the last minute, and there’s no supplement for single rooms in hotels. If you make a booking then need to change the start date, for example because of illness, you’re welcome to change to an alternative date or a different tour, for a small administrative fee.
+OK, so what does the holiday consist of? Well, on day one you’ll arrive in time for a short introduction by your tour manager, followed by dinner in the hotel. The dining room looks out at the river, close to where it flows into the harbour, and there’s usually plenty of activity going on. On day two you’ll take the coach to the small town of Peel, on the way calling in at the Tynwald Exhibition. The Isle of Man isn’t part of the United Kingdom, and it has its own parliament, called Tynwald. It’s claimed that this is the world’s oldest parliament that’s still functioning, and that it dates back to 979. However, the earliest surviving reference to it is from 1422, so perhaps it isn’t quite as old as it claims!
+Day three we have a trip to the mountain Snaefell. This begins with a leisurely ride along the promenade in Douglas in a horse-drawn tram. Then you board an electric train which takes you to the fishing village of Laxey. From there it’s an eight-kilometre ride in the Snaefell Mountain Railway to the top. Lunch will be in the café, giving you spectacular views of the island.
+Day four is free for you to explore, using the pass which we’ll give you. So you won’t have to pay for travel on local transport, or for entrance to the island’s heritage sites. Or you might just want to take it easy in Douglas and perhaps do a little light shopping.
+The last full day, day five, is for some people the highlight of the holiday, with a ride on the steam railway, from Douglas to Port Erin. After some time to explore, a coach will take you to the headland that overlooks the Calf of Man, a small island just off the coast. From there you continue to Castletown, which used to be the capital of the Isle of Man, and its mediaeval castle. And on day six it’s back to the ferry – or the airport, if you flew to the island – and time to go home. Now I’d like to tell you …
+</script>
+<footer id="ft" class="hide"><button class="ft" id="tq">Questions ▲</button><button class="ft" id="tt">Tests ▲</button><div id="pal"></div><div id="nav"></div><button class="dark" id="chk">Check</button></footer>
+<button id="hl" class="hide">✎ Highlight</button><button id="rm" class="hide">Remove</button>
+<div class="ov hide" id="md"><div class="box"><div id="mc"></div><p></p><button class="dark" id="mx">Close</button></div></div>
+<script>
+/* [question, options, key, evidence sentences]. A two-letter key = "Choose TWO" (2 marks, any order). */
+const T=[[17, [["For which TWO reasons does the speaker say people give up going to the gym?", ["lack of time", "loss of confidence", "too much effort required", "high costs", "feeling less successful than others"], "BC", ["lose interest when they don’t think they’re making enough progress", "it takes a lot of determination and hard work"]], ["Which TWO pieces of advice does the speaker give for setting goals?", ["write goals down", "have achievable aims", "set a time limit", "give yourself rewards", "challenge yourself"], "BD", ["set manageable goals", "Give yourself a really nice treat"]]]], [17, [["What does the speaker say about the adventure playground?", ["Children must be supervised.", "It costs more in winter.", "Some activities are only for younger children.", "No payment is required.", "It was recently expanded."], "AD", ["adults not to leave them on their own", "entrance is completely free"]], ["What does the speaker say about the glass houses?", ["They are closed at weekends.", "Volunteers are needed to work there.", "They were badly damaged by fire.", "More money is needed to repair some of the glass.", "Visitors can see palm trees from tropical regions."], "AC", ["it’s hoped to extend this to the weekend", "the disastrous fire"]]]], [11, [["Annie recommends that when cross-country skiing, the visitors should", ["get away from the regular trails.", "stop to enjoy views of the scenery.", "go at a slow speed at the beginning."], "A", ["leave these and go off on your own"]], ["What does Annie tell the group about this afternoon’s dog-sled trip?", ["Those who want to can take part in a race.", "Anyone has the chance to drive a team of dogs.", "One group member will be chosen to lead the trail."], "B", ["you can have your own team"]], ["What does Annie say about the team relay event?", ["All participants receive a medal.", "The course is 4 km long.", "Each team is led by a teacher."], "A", ["a medal for everyone who takes part"]], ["On the snow-shoe trip, the visitors will", ["visit an old gold mine.", "learn about unusual flowers.", "climb to the top of a mountain."], "C", ["get to the summit"]], ["The cost of accommodation in the mountain hut includes", ["a supply of drinking water.", "transport of visitors’ luggage.", "cooked meals."], "A", ["water for drinking"]], ["If there is a storm while the visitors are in the hut, they should", ["contact the bus driver.", "wait until the weather improves.", "use the emergency locator beacon."], "B", ["stay in the hut"]]]], [11, [["The park was originally established", ["as an amenity provided by the city council.", "as land belonging to a private house.", "as a shared area set up by the local community."], "C", ["people living nearby started planting"]], ["Why is there a statue of Diane Gosforth in the park?", ["She was a resident who helped to lead a campaign.", "She was a council member responsible for giving the public access.", "She was a senior worker at the park for many years."], "A", ["she organised petitions and demonstrations"]], ["During the First World War, the park was mainly used for", ["exercises by troops.", "growing vegetables.", "public meetings."], "B", ["planted with vegetables"]], ["When did the physical transformation of the park begin?", ["2013", "2015", "2016"], "C", ["got going in 2016"]]]], [11, [["According to the speaker, the company", ["has been in business for longer than most of its competitors.", "arranges holidays to more destinations than its competitors.", "has more customers than its competitors."], "A", ["more than almost any other rail holiday company"]], ["Where can customers meet the tour manager before travelling to the Isle of Man?", ["Liverpool", "Heysham", "Luton"], "B", ["starts in Heysham"]], ["How many lunches are included in the price of the holiday?", ["three", "four", "five"], "A", ["lunch on the three days"]], ["Customers have to pay extra for", ["guaranteeing themselves a larger room.", "booking at short notice.", "transferring to another date."], "C", ["small administrative fee"]], ["", [], "river", ["looks out at the river"]], ["", [], "1422", ["from 1422"]], ["", [], "top", ["to the top"]], ["", [], "pass", ["using the pass"]], ["", [], "steam", ["the steam railway"]], ["", [], "capital", ["used to be the capital"]]]]];
+const $=s=>document.querySelector(s),au=$("#au"),L="ABCDE",res=[],full=[];let cur=0;
+const show=(e,on)=>e.classList.toggle("hide",!on);
+const gap=(q,j)=>`<span class="q" data-j="${j+4}"><b>${q.n[0]}</b> <input class="ans" aria-label="Question ${q.n[0]}" autocomplete="off" spellcheck="false"> <span class="fb"></span></span>`;
+const table=g=>{const G=g.map(gap);return `<div class="card" style="overflow-x:auto"><h3>Questions 15–20</h3><p>Complete the table. Write <b>ONE WORD AND/OR A NUMBER</b> for each answer.</p><h3 style="text-align:center">Timetable for Isle of Man holiday</h3><table><tr><th></th><th>Activity</th><th>Notes</th></tr>${[["Arrive",`Introduction by manager<br>Hotel dining room has view of the ${G[0]}`],["Tynwald Exhibition and Peel",`Tynwald may have been founded in ${G[1]} not 979.`],["Trip to Snaefell",`Travel along promenade in a tram; train to Laxey; train to the ${G[2]} of Snaefell`],["Free day",`Company provides a ${G[3]} for local transport and heritage sites.`],[`Take the ${G[4]} railway train from Douglas to Port Erin`,`Free time, then coach to Castletown – former ${G[5]} has old castle.`],["Leave","Leave the island by ferry or plane"]].map((r,d)=>`<tr><td>Day ${d+1}</td><td>${r[0]}</td><td>${r[1]}</td></tr>`).join("")}</table></div>`};
+T.forEach(([from,qs],i)=>{let n=from;const d=document.createElement("div");
+ qs.forEach(q=>{const two=q[1].length===5;q.n=two?[n,n+1]:[n];n+=q.n.length});
+ d.innerHTML=`<div class="band"><b>Part 2</b>Listen and answer the questions.</div><h3>Questions ${from}–${n-1}</h3><div class="split">`+qs.filter(q=>q[1].length).map((q,j)=>{const two=q.n.length>1;
+  return `<div class="card q" data-j="${j}"><p><b>${q.n.join(" and ")}</b> ${two?"Choose <b>TWO</b> letters, A–E.<br>":""}${q[0]} <span class="fb"></span></p>${q[1].map((o,k)=>`<label class="opt"><input type="${two?"checkbox":"radio"}" name="t${i}q${j}" value="${L[k]}"><b>${L[k]}</b><span>${o}</span></label>`).join("")}</div>`}).join("")+(i===4?table(qs.slice(4)):"")+'</div><div class="score hide"></div>';
+ $("#qs").append(d);
+ const b=document.createElement("button");b.textContent=i+1;b.title="Test "+(i+1);b.onclick=()=>open(i);$("#nav").append(b)});
+const cards=()=>[...$("#qs").children[cur].querySelectorAll(".q")],picked=c=>[...c.querySelectorAll(":checked,.ans")].map(x=>x.value.trim()).filter(Boolean);
+
+function palette(){$("#pal").innerHTML="";cards().forEach((c,j)=>T[cur][1][j].n.forEach((n,k)=>{const b=document.createElement("button"),r=res[cur]?.find(x=>x.n===n);
+ b.textContent=n;b.className=r?(r.ok?"ok":"bad"):picked(c)[k]?"done":"";b.onclick=()=>c.scrollIntoView({block:"center"});$("#pal").append(b)}))}
+function side(){const on=!!res[cur];show($("#as"),on);$("#wrap").classList.toggle("res",on);
+ let s=$("#ts"+(cur+1)).textContent.trim().replace(/</g,"&lt;")||"Transcript not added yet.";T[cur][1].forEach(q=>q[3].forEach((c,k)=>s=s.replace(c,`<mark>${c}<sup> ${q.n[k]||q.n[0]}</sup></mark>`)));
+ $("#as").innerHTML='<h3 style="margin:0 0 8px">Transcript</h3>'+s.split("\n").map(p=>`<p>${p.replace(/^([A-Z][a-z]+:)/,"<b>$1</b>")}</p>`).join("")
+ const sc=$("#qs").children[cur].querySelector(".score");show(sc,on);if(on)sc.textContent=`Score: ${res[cur].filter(x=>x.ok).length} / ${res[cur].length}`}
+function open(i){cur=i;[...$("#qs").children].forEach((d,j)=>show(d,j===i));[...$("#nav").children].forEach((b,j)=>b.classList.toggle("cur",j===i));
+ au.src=`materials/TEST ${i+1}.mp3`;$("#seek").value=0;$("#now").textContent=$("#dur").textContent="0:00";au.pause();$("#ttl").textContent="Listening Test "+(i+1);show($("#ft"),true);scrollTo(0,0);palette();side()}
+
+$("#qs").onchange=e=>{const c=e.target.closest(".q");if(picked(c).length>2)e.target.checked=false;
+ delete res[cur];cards().forEach(x=>{x.querySelector(".fb").textContent="";x.querySelectorAll(".opt").forEach(o=>o.className="opt");x.querySelectorAll(".ans").forEach(a=>a.style.background="")});palette();side()};
+$("#chk").onclick=()=>{res[cur]=[];cards().forEach((c,j)=>{const q=T[cur][1][j],p=picked(c),gapQ=!q[1].length,key=gapQ?[q[2]]:[...q[2]];
+  c.querySelectorAll("input").forEach(x=>x.parentElement.className="opt"+(key.includes(x.value)?" ok":x.checked?" bad":""));
+  const hit=p.filter(v=>key.some(k=>k===(gapQ?v.toLowerCase():v))).length;
+  c.querySelectorAll(".ans").forEach(x=>x.style.background=hit?"var(--okbg)":"var(--badbg)");q.n.forEach((n,k)=>res[cur].push({n,ok:k<hit,u:p.join(", ").replace(/</g,"&lt;"),k:key.join(", ")}));
+  c.querySelector(".fb").textContent=`(${hit}/${key.length}) Answer: ${key.join(", ")}`});palette();side()};
+
+$("#pp").onclick=()=>au.paused?au.play():au.pause();au.onplay=()=>$("#pp").textContent="❚❚";au.onpause=au.onended=()=>$("#pp").textContent="▶";
+const fmt=s=>isFinite(s)?Math.floor(s/60)+":"+String(Math.floor(s%60)).padStart(2,"0"):"0:00";
+au.onloadedmetadata=()=>$("#dur").textContent=fmt(au.duration);au.ontimeupdate=()=>{$("#now").textContent=fmt(au.currentTime);if(au.duration)$("#seek").value=au.currentTime/au.duration*100};
+$("#seek").oninput=e=>{if(au.duration)au.currentTime=e.target.value/100*au.duration};$("#vol").oninput=e=>au.volume=e.target.value;
+
+/* highlight and remove */
+/* selecting text in an option must not tick it */
+document.addEventListener("click",e=>{if(e.target.closest(".opt")&&!e.target.matches("input")&&!getSelection().isCollapsed)e.preventDefault()},true);
+const hl=$("#hl"),rm=$("#rm");let rng,target,group=0,timer;
+const place=(el,x,y)=>{show(el,true);el.style.left=Math.max(8,Math.min(x,innerWidth-130))+"px";el.style.top=Math.max(8,y)+"px"};
+function offer(){const s=getSelection();if(!s.rangeCount||s.isCollapsed||!s.anchorNode.parentElement.closest("main"))return show(hl,false);
+ rng=s.getRangeAt(0).cloneRange();const r=rng.getBoundingClientRect();place(hl,r.left+r.width/2-55,r.top-48)}
+document.addEventListener("mouseup",e=>{if(e.target!==hl)setTimeout(offer,10)});document.addEventListener("touchend",e=>{if(e.target!==hl)setTimeout(offer,300)});
+hl.onmousedown=e=>e.preventDefault();
+hl.onclick=()=>{const w=document.createTreeWalker($("main:not(.hide)"),4),a=[];let n;while(n=w.nextNode())if(n.textContent.trim()&&rng.intersectsNode(n))a.push(n);
+ const{startContainer:sc,startOffset:so,endContainer:ec,endOffset:eo}=rng;group++;
+ a.forEach(n=>{const r=document.createRange();r.selectNodeContents(n);if(n===sc)r.setStart(n,so);if(n===ec)r.setEnd(n,eo);if(!r.collapsed){const m=document.createElement("mark");m.dataset.g=group;r.surroundContents(m)}});
+ getSelection().removeAllRanges();show(hl,false)};
+const ask=(m,x,y)=>{target=m;place(rm,x,y)};
+document.addEventListener("contextmenu",e=>{const m=e.target.closest("mark[data-g]");if(m){e.preventDefault();ask(m,e.clientX,e.clientY)}});
+document.addEventListener("touchstart",e=>{const m=e.target.closest("mark[data-g]");if(m){const t=e.touches[0];timer=setTimeout(()=>ask(m,t.clientX,t.clientY),600)}},{passive:true});
+["touchend","touchmove"].forEach(n=>document.addEventListener(n,()=>clearTimeout(timer),{passive:true}));
+document.addEventListener("mousedown",e=>{if(e.target!==hl)show(hl,false);if(e.target!==rm)show(rm,false)});
+rm.onclick=()=>{document.querySelectorAll(`mark[data-g="${target.dataset.g}"]`).forEach(m=>m.replaceWith(...m.childNodes));show(rm,false)};
+
+/* menu, theme, scores, instructions */
+function theme(t){document.documentElement.dataset.theme=t;document.querySelectorAll("[data-th]").forEach(b=>b.classList.toggle("sel",b.dataset.th===t));try{localStorage.setItem("th",t)}catch(e){}}
+let saved;try{saved=localStorage.getItem("th")}catch(e){}theme(saved==="dark"?"dark":"light");
+document.querySelectorAll("[data-th]").forEach(b=>b.onclick=()=>theme(b.dataset.th));
+const modal=m=>{$("#mc").innerHTML=m;show($("#md"),true)};$("#mx").onclick=()=>show($("#md"),false);
+$("#mb").onclick=e=>{e.stopPropagation();$("#mp").classList.toggle("hide")};
+document.addEventListener("click",e=>{show($("#mp"),false);if(!e.target.closest("#pal,#nav"))$("#ft").classList.remove("o1","o2")});
+
+$("#sc").onclick=()=>{let a=0,b=0;const m=T.map((t,i)=>{const r=res[i];if(!r)return`<h3>Test ${i+1}: not checked yet</h3>`;const n=r.filter(x=>x.ok).length;a+=n;b+=r.length;
+ return`<h3>Test ${i+1}: ${n} / ${r.length}</h3><table><tr><th>#</th><th>Your answer</th><th>Correct</th><th></th></tr>${r.map(x=>`<tr class="${x.ok?"ok":"bad"}"><td>${x.n}</td><td>${x.u||"—"}</td><td>${x.k}</td><td>${x.ok?"✓":"✗"}</td></tr>`).join("")}</table>`}).join("");
+ modal(`<h2>Scores</h2><p><b>Total: ${a} / ${b}</b></p>${m}`)};
+$("#mi").onclick=()=>modal(`<h2>Instructions</h2><ul><li>Press ▶ to play the recording. In the real test you hear it once.</li><li>Click your answer. For “Choose TWO”, tick two letters.</li><li>Select text, then press Highlight. Right-click a highlight (or press and hold) to remove it.</li><li>Press Check to see correct answers and the transcript.</li><li>Press a test number at the bottom to open another test.</li><li>Open ☰ for the theme and scores.</li></ul>`);
+const fsOn=()=>document.fullscreenElement||document.webkitFullscreenElement;
+$("#fs").onclick=()=>{const d=document.documentElement;fsOn()?(document.exitFullscreen||document.webkitExitFullscreen).call(document):(d.requestFullscreen||d.webkitRequestFullscreen)?.call(d)};
+$("#tq").onclick=e=>{e.stopPropagation();$("#ft").classList.toggle("o1");$("#ft").classList.remove("o2")};
+$("#tt").onclick=e=>{e.stopPropagation();$("#ft").classList.toggle("o2");$("#ft").classList.remove("o1")};
+$("#sb").onclick=()=>show($("#start"),false);const txt=id=>$(id).textContent.trim(),esc=s=>s.replace(/&/g,"&amp;").replace(/</g,"&lt;"),clock=s=>Math.floor(s/60)+":"+String(Math.floor(s%60)).padStart(2,"0");
+const aup=$("#aup"),ptr=$("#ptr");
+ptr.innerHTML=txt("#pts").split("\n").filter(Boolean).map(l=>`<p>${esc(l.replace(/^\d+\|/,""))}</p>`).join("")||"Transcript not added yet.";
+aup.ontimeupdate=()=>{$("#pc").textContent=clock(aup.currentTime);if(aup.duration)$("#ps").value=aup.currentTime/aup.duration*100};
+aup.onloadedmetadata=()=>$("#pd").textContent=clock(aup.duration);aup.onerror=()=>$("#pnote").textContent="Add materials/2908729.mp3 next to this file.";
+aup.onplay=()=>$("#pbtn").textContent="❚❚";aup.onpause=()=>$("#pbtn").textContent="▶";
+$("#pbtn").onclick=()=>aup.paused?aup.play().catch(()=>{}):aup.pause();$("#bk").onclick=()=>aup.currentTime-=5;$("#fw").onclick=()=>aup.currentTime+=5;
+$("#ps").oninput=e=>{if(aup.duration)aup.currentTime=e.target.value/100*aup.duration};
+$("#ptb").onclick=()=>ptr.classList.toggle("hide");
+const pic=new Image();pic.onerror=()=>show($("#pimg"),true);pic.src="materials/podcast photo.jpg";
+const VOC=txt("#pvoc").split("\n").filter(Boolean).map(l=>l.split("|").map(esc));
+$("#pv").innerHTML=VOC.map(v=>`<div class="vi"><b>${v[0]}</b> <small>${v[2]||""} · ${v[1]||""}</small><div>${v[3]||""}</div><div><i>Synonyms: ${v[4]||""}</i></div></div>`).join("")||'<div class="vi">Vocabulary not added yet.</div>';
+const SQ=[["What is the “end of history” illusion?",["The speaker argues that…","In other words,…","This means that people…"]],
+["How have you changed in the last 10 years?",["Ten years ago, I used to…","These days, I’m much more…","The biggest change has been…"]],
+["How do you think you will change in the next 10 years?",["I imagine I’ll probably…","There’s a good chance that…","I might not… anymore."]],
+["Which decision might your future self regret, and why?",["Looking back, I may regret…","The reason I say this is…","On the other hand,…"]],
+["Do you agree that people are “works in progress”? Why?",["I completely agree because…","To some extent,…, but…","For example,…"]]];
+let notes={};try{notes=JSON.parse(localStorage.getItem("hw3_notes")||"{}")}catch(e){}
+$("#sq").innerHTML=SQ.map(([q,s],i)=>`<div class="sq"><b>${i+1}. ${q}</b><div style="color:var(--mut)">Start with: ${s.map(x=>`<i>“${x}”</i>`).join(" · ")}</div><textarea data-i="${i}" placeholder="Write your notes or your answer here…">${esc(notes[i]||"")}</textarea><small></small></div>`).join("");
+const words=t=>{t.parentNode.querySelector("small").textContent=(t.value.trim()?t.value.trim().split(/\s+/).length:0)+" words";notes[t.dataset.i]=t.value;try{localStorage.setItem("hw3_notes",JSON.stringify(notes))}catch(e){}};
+document.querySelectorAll("#sq textarea").forEach(words);$("#sq").oninput=e=>words(e.target);
+$("#bv").onclick=()=>{show($("#pv"),true);show($("#sq"),false)};$("#bs").onclick=()=>{show($("#pv"),false);show($("#sq"),true)};
+const podView=on=>{show($("#pod"),on);show($("#test"),!on);show($("#ft"),!on);show($("#player"),!on);au.pause();if(!on)aup.pause()};
+$("#mpod").onclick=()=>{podView(true);$("#ttl").textContent="Podcast"};
+$("#mt").onclick=()=>{podView(false);open(cur)};
+open(0);
+</script></body></html>
